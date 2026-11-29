@@ -1,0 +1,7 @@
+{
+  "name": "bulkkeumi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "불끄미 — 과학실 전기 도깨비 픽셀 RPG (PPSD)",
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "quiet15_logistic",
+  "version": "1.0",
+  "question": "light>=500인 턴에서, 다음 15분(3턴) 동안 motion이 0일 확률",
+  "output": "p_quiet15 (0~1). 불이 켜져 있고 p_quiet15 >= threshold 이면 도깨비",
+  "threshold": 0.5,
+  "light_on": 500,
+  "horizon_turns": 3,
+  "features": [
+    "lm_now",
+    "lm_30",
+    "min_since_motion"
+  ],
+  "feature_rules": {
+    "lm_now": "ln(1 + 이번 턴 motion)",
+    "lm_30": "ln(1 + 이번 턴 포함 최근 6턴 motion 합)",
+    "min_since_motion": "이번 턴 motion>0이면 0, 아니면 직전 값+5 (최대 120, 시작값 120)"
+  },
+  "mean": {
+    "lm_now": 0.392646,
+    "lm_30": 1.256142,
+    "min_since_motion": 34.175926
+  },
+  "scale": {
+    "lm_now": 0.745003,
+    "lm_30": 1.291242,
+    "min_since_motion": 39.453636
+  },
+  "coef": {
+    "lm_now": -0.839073,
+    "lm_30": -0.119093,
+    "min_since_motion": 0.158804
+  },
+  "intercept": 0.139424,
+  "validation": {
+    "method": "leave-one-day-out, 6 folds",
+    "roc_auc": 0.68
+  },
+  "trained_on": "ds_squad12_kohen_dataset.csv, 불 켜진 턴 540개"
+}
