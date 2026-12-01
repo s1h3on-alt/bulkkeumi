@@ -102,6 +102,10 @@ canvas#game{width:100%;height:auto;aspect-ratio:320/224;image-rendering:pixelate
 .g4 .lab{font-size:15px;color:#C9D6E3}
 .g4 .v{font-family:var(--pix);font-size:13px;color:#F4F4F4;margin-top:6px;line-height:1.5}
 .g4 .hot .v{color:#FF8A8A}
+.g4 .hero2{grid-column:1/3;border-color:#FF8A8A;background:#2A1A24}
+.g4 .hero2 .v{font-size:30px;margin:8px 0 6px}
+.g4 .bar{height:14px;border:2px solid #F4F4F4;background:#333C57;margin:4px 0 6px}
+.g4 .bar i{display:block;height:100%;background:#FF6B6B;width:0}
 .ment{background:#1A1C2C;border:2px solid #566C86;padding:10px;margin:8px 0;min-height:70px;white-space:pre-wrap}
 .ment .who{display:block;font-family:var(--pix);font-size:8px;color:var(--gold);margin-bottom:6px}
 .note{font-family:var(--pix);font-size:7px;color:#94B0C2;line-height:1.8}
@@ -148,13 +152,13 @@ canvas#game{width:100%;height:auto;aspect-ratio:320/224;image-rendering:pixelate
   <aside class="rpgwin itemside" aria-live="polite">
     <div class="lab">들고 있는 것</div>
     <div class="hn" id="holdName">맨손</div>
-    <div class="hd" id="holdDesc">도깨비 바로 옆에서 SPACE로 때려요.</div>
+    <div class="hd" id="holdDesc">도깨비 바로 옆에서 SPACE 또는 클릭으로 때려요.</div>
     <div class="ha" id="holdAmmo"></div>
     <hr>
     <div class="lab">과학실 도구</div>
-    <div class="it" id="itBall"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="2" y="1" width="4" height="6" fill="#1a1c2c"/><rect x="1" y="2" width="6" height="4" fill="#1a1c2c"/><rect x="2" y="2" width="4" height="4" fill="#94b0c2"/><rect x="2" y="2" width="2" height="2" fill="#f4f4f4"/></svg><b>쇠구슬</b><span>E로 줍고 SPACE로 던져요. 3개, 한 발에 3 데미지.</span></div>
-    <div class="it" id="itStapler"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="2" width="8" height="5" fill="#1a1c2c"/><rect x="1" y="3" width="6" height="2" fill="#b13e53"/><rect x="1" y="5" width="6" height="1" fill="#333c57"/></svg><b>스테이플러</b><span>E로 줍고 SPACE를 누르고 있으면 연사. 15발, 한 발에 1 데미지라 콤보가 잘 쌓여요.</span></div>
-    <div class="it" id="itHand"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="2" y="2" width="4" height="5" fill="#1a1c2c"/><rect x="3" y="3" width="2" height="3" fill="#f4c49c"/><rect x="1" y="1" width="2" height="2" fill="#f4c49c"/></svg><b>맨손</b><span>도깨비 바로 옆에서 SPACE. 빠르게 연타하면 콤보.</span></div>
+    <div class="it" id="itBall"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="2" y="1" width="4" height="6" fill="#1a1c2c"/><rect x="1" y="2" width="6" height="4" fill="#1a1c2c"/><rect x="2" y="2" width="4" height="4" fill="#94b0c2"/><rect x="2" y="2" width="2" height="2" fill="#f4f4f4"/></svg><b>쇠구슬</b><span>E로 줍고 SPACE나 클릭으로 던져요. 3개, 한 발에 3 데미지.</span></div>
+    <div class="it" id="itStapler"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="2" width="8" height="5" fill="#1a1c2c"/><rect x="1" y="3" width="6" height="2" fill="#b13e53"/><rect x="1" y="5" width="6" height="1" fill="#333c57"/></svg><b>스테이플러</b><span>E로 줍고 SPACE나 마우스를 누르고 있으면 연사. 15발, 한 발에 1 데미지라 콤보가 잘 쌓여요.</span></div>
+    <div class="it" id="itHand"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="2" y="2" width="4" height="5" fill="#1a1c2c"/><rect x="3" y="3" width="2" height="3" fill="#f4c49c"/><rect x="1" y="1" width="2" height="2" fill="#f4c49c"/></svg><b>맨손</b><span>도깨비 바로 옆에서 SPACE 또는 클릭. 빠르게 연타하면 콤보.</span></div>
     <div class="it"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="5" width="8" height="2" fill="#73eff7"/><rect x="1" y="3" width="3" height="1" fill="#f4f4f4"/><rect x="0" y="1" width="2" height="1" fill="#f4f4f4"/></svg><b>슬라이딩</b><span>움직이면서 SHIFT. 짧게 미끄러져 도깨비에 2 데미지, 학생은 밀쳐 내요.</span></div>
     <div class="lab" style="margin-top:6px">다 쓴 도구는 Q로 버려요</div>
   </aside>
@@ -167,7 +171,7 @@ canvas#game{width:100%;height:auto;aspect-ratio:320/224;image-rendering:pixelate
 
   <div class="below">
     <div class="rpgwin dialog" role="status" aria-live="polite"><span class="who" id="who">과학실이</span><span id="msg">날짜를 고르고 시작하세요.</span>
-      <div class="keys"><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> 이동 · <kbd>SHIFT</kbd> 슬라이딩 · <kbd>SPACE</kbd> 공격/던지기 · <kbd>E</kbd> 줍기 · <kbd>Q</kbd> 버리기 · <kbd>P</kbd> 일시정지</div>
+      <div class="keys"><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> 이동 · <kbd>SHIFT</kbd> 슬라이딩 · <kbd>SPACE</kbd>/<kbd>클릭</kbd> 공격 · 무기를 들면 <kbd>클릭</kbd>한 쪽으로 쏘기 · <kbd>E</kbd> 줍기 · <kbd>Q</kbd> 버리기 · <kbd>P</kbd> 일시정지</div>
     </div>
     <div class="rpgwin info">
       <div class="lab">QUIET15 · 다음 15분 조용할 확률</div>
@@ -200,10 +204,10 @@ canvas#game{width:100%;height:auto;aspect-ratio:320/224;image-rendering:pixelate
     <h2 id="eT">하루 결산</h2>
     <p class="sub" id="eSub"></p>
     <div class="g4">
+      <div class="hot hero2"><div class="lab">움직임 없이 켜진 시간 · 헛켜진 불</div><div class="v" id="eStill"></div><div class="bar"><i id="eBar"></i></div><div class="lab" id="eShare"></div></div>
       <div><div class="lab">불 켜진 시간</div><div class="v" id="eLit"></div></div>
-      <div class="hot"><div class="lab">움직임 없이 켜진 시간</div><div class="v" id="eStill"></div></div>
       <div><div class="lab">움직임 감지 횟수</div><div class="v" id="eCount"></div></div>
-      <div><div class="lab">가장 바빴던 시각</div><div class="v" id="eBusy"></div></div>
+      <div style="grid-column:1/3"><div class="lab">가장 바빴던 시각</div><div class="v" id="eBusy"></div></div>
     </div>
     <p id="eGuess" hidden></p>
     <div class="ment"><span class="who">과학실이</span><span id="ment"></span></div>
@@ -232,17 +236,27 @@ canvas#game{width:100%;height:auto;aspect-ratio:320/224;image-rendering:pixelate
   </div>
 </div>
 
+<div class="ov" id="s2Ov" hidden>
+  <div class="card rpgwin" role="dialog" aria-modal="true" aria-labelledby="s2T" style="max-width:640px">
+    <button class="xbtn" id="s2X" aria-label="닫기">X</button>
+    <h2 id="s2T">S2 테스트 · 결산 멘트 12개</h2>
+    <p class="sub">6일 × 2번 = 12개를 새로 만들고, 멘트 속 숫자가 결산 숫자와 같은지 자동으로 확인해요. 숫자 말고 지어낸 내용이 있는지는 눈으로 읽어 보세요.</p>
+    <p class="coins" id="s2Sum">준비 중…</p>
+    <div id="s2Body"></div>
+  </div>
+</div>
+
 <div class="ov" id="helpOv" hidden>
   <div class="card rpgwin" role="dialog" aria-modal="true" aria-labelledby="hT">
     <h2 id="hT">도움말</h2>
     <p>과학실에서 잰 5분 간격 기록이 2초에 한 턴씩 흘러가요. 불이 켜져 있고 quiet15 모델이 “앞으로 15분 동안 움직임이 없을 확률”을 50% 이상으로 보면 전기 도깨비가 나타나요. 도깨비 위 숫자가 그 확률(확신도)이고, 높을수록 체력이 많아요.</p>
-    <p>도깨비 옆에서 스페이스를 누르면 한 대. 빠르게 이어 치면 콤보가 쌓여요: x5부터 2배, x9부터 3배, x9을 넘어 아주 빠르게 몰아치면 크리티컬! 머리 위 초시계(12초)가 끝나기 전에 못 잡으면 도깨비가 도망가고 HP가 줄어요. 화면 밖에 있으면 가장자리 화살표가 방향을 알려 줘요.</p>
+    <p>도깨비 옆에서 스페이스를 누르거나 마우스로 클릭하면 한 대. 맨손일 땐 클릭도 스페이스와 같은 한 대예요. 쇠구슬이나 스테이플러를 들면 클릭한 방향(뒤쪽·대각선도)으로 몸을 돌려 쏴요. 스테이플러는 누른 채 끌면 연사 방향도 따라가요. 빠르게 이어 치면 콤보가 쌓여요: x5부터 2배, x9부터 3배, x9을 넘어 아주 빠르게 몰아치면 크리티컬! 머리 위 초시계(12초)가 끝나기 전에 못 잡으면 도깨비가 도망가고 HP가 줄어요. 화면 밖에 있으면 가장자리 화살표가 방향을 알려 줘요.</p>
     <p>바닥의 쇠구슬과 스테이플러는 <b>E</b>로 주워요. 쇠구슬(3개)은 스페이스로 던지고, 스테이플러(15발)는 스페이스를 누르고 있으면 연사돼요. 다 쓰면 <b>Q</b>로 버리세요. 남은 게 있으면 바닥에 내려놔요.</p>
     <p>움직이면서 SHIFT를 누르면 가던 방향으로 짧게 슬라이딩! 도깨비에게 부딪히면 한 대, 학생에게 부딪히면 밀쳐 내요. 걸어서 학생을 밀 수도 있어요.</p>
     <p>학생(움직임)이 들어오면 도깨비는 달아나요. 학생을 때리거나 맞히면 −5점이에요.</p>
     <p>가끔 동그란 안경을 쓴 곰 선생님이 들어와서 한마디 하고 나가요. 선생님을 맞히면 혼나요(−5점). 학생을 세 번 밀면 선생님이 달려와요.</p>
     <p>도깨비를 잡으면 코인이 쌓여요. SHOP에서 교복, 태권도복, 체육복을 사서 갈아입고 머리 색도 바꿀 수 있어요.</p>
-    <div class="acts"><button class="pbtn gold" id="helpClose">OK</button></div>
+    <div class="acts"><button class="pbtn" id="s2Btn">S2 TEST</button><button class="pbtn gold" id="helpClose">OK</button></div>
   </div>
 </div>
 
@@ -461,7 +475,7 @@ function hud(){
   $('hItem').textContent = hero.item ? `${ITEM_DEF[hero.item.kind].name} ${hero.item.ammo}` : '맨손';
   const it = hero.item, def = it && ITEM_DEF[it.kind];
   $('holdName').textContent = it ? def.name : '맨손';
-  $('holdDesc').textContent = !it ? '도깨비 바로 옆에서 SPACE로 때려요.' : it.kind === 'ball' ? 'SPACE로 보는 방향에 던져요. 한 발에 3 데미지.' : 'SPACE를 누르고 있으면 연사돼요. 한 발에 1 데미지.';
+  $('holdDesc').textContent = !it ? '도깨비 바로 옆에서 SPACE 또는 클릭으로 때려요.' : it.kind === 'ball' ? 'SPACE나 클릭으로 던져요. 클릭하면 그쪽으로! 한 발에 3 데미지.' : 'SPACE나 마우스를 누르고 있으면 연사돼요. 한 발에 1 데미지.';
   const ha = $('holdAmmo'); ha.classList.toggle('empty', !!it && it.ammo === 0);
   ha.textContent = !it ? '' : it.ammo === 0 ? 'EMPTY · Q로 버리기' : `남은 탄 ${it.ammo}/${def.ammo}`;
   $('itBall').classList.toggle('on', !!it && it.kind === 'ball'); $('itStapler').classList.toggle('on', !!it && it.kind === 'stapler'); $('itHand').classList.toggle('on', !it);
@@ -564,12 +578,12 @@ function onSpace(){
   const st = students.find(s => !s.leaving && Math.hypot(s.x - hero.x, s.y - hero.y) < 22);
   if (st) hurtStudent(st, fx0 * 90, fy0 * 90, '앗, 학생을 때렸잖아! −5점');
 }
-function useItem(){
+function useItem(aim){
   const it = hero.item, def = ITEM_DEF[it.kind];
   if (it.ammo <= 0){ say(`${def.name}을(를) 다 썼어! Q로 버리자.`); return; }
   it.ammo--; hero.swing = 0.12;
-  const [fx0, fy0] = facing();
-  projs.push({ kind: it.kind, x: hero.x + fx0 * 6, y: hero.y - 6 + fy0 * 2, vx: fx0 * def.speed, vy: fy0 * def.speed, life: it.kind === 'ball' ? 1.4 : 0.9, spin: 0 });
+  const [fx0, fy0] = aim || facing();          // 마우스로 쏘면 클릭한 방향(대각선 포함), 아니면 바라보는 방향
+  projs.push({ kind: it.kind, x: hero.x + fx0 * 6, y: hero.y - 6 + fy0 * 4, vx: fx0 * def.speed, vy: fy0 * def.speed, life: it.kind === 'ball' ? 1.4 : 0.9, spin: 0 });
   if (it.ammo === 0) say(`${def.name}을(를) 다 썼어! Q로 버리자.`);
   hud();
 }
@@ -643,6 +657,9 @@ function endDay(early){
   $('eT').textContent = `${G.day}일 하루 결산`;
   $('eSub').textContent = `RECORDED ${d.span}${d.full ? '' : ' (PARTIAL DAY)'}${early ? ' · HP 0' : ''}`;
   $('eLit').textContent = d.litH + 'H'; $('eStill').textContent = d.stillH + 'H'; $('eCount').textContent = d.count + '번'; $('eBusy').textContent = hourKo(d.busy);
+  const share = d.litH ? Math.round(d.stillH / d.litH * 100) : 0;
+  $('eBar').style.width = share + '%';
+  $('eShare').textContent = `불이 켜진 ${d.litH}시간 중 ${share}%는 아무 움직임이 없었어요`;
   $('eMine').textContent = `CAUGHT ${G.caught} · ESCAPED ${G.missed} · MAX COMBO ${G.bestCombo} · CRIT ${G.crits} · SCORE ${G.score}`;
   const eg = $('eGuess');
   if (!G.guessShown){ eg.hidden = false; eg.textContent = `처음 짐작 ${G.guess}시간 → 이 날 실제로 움직임 없이 불이 켜진 시간 ${d.stillH}시간`; G.guessShown = true; save(); } else eg.hidden = true;
@@ -654,6 +671,36 @@ const fallbackMent = d => `오늘 나는 ${d.litH}시간 동안 불을 켜고 �
 function numbersOk(t, d){
   const ok = new Set([d.litH, d.stillH, d.count, d.busy, d.busy % 12 || 12, d.day].map(String));
   const f = t.match(/\d+(?:\.\d+)?/g) || []; return f.every(n => ok.has(n)) && f.includes(String(d.stillH));
+}
+function mentPrompt(d){
+  return `너는 학교 과학실을 의인화한 플라스크 캐릭터 "과학실이"야. 옛날 RPG 게임 NPC처럼 학생에게 반말로 짧고 귀엽게 말해.
+아래 하루 결산 숫자만 써서 결산 멘트를 한국어 2~3문장으로 써.
+규칙: 숫자는 아래에 있는 것만 그대로 쓰고 새 숫자를 만들지 마. 퍼센트, 전기 요금, 사람 수는 말하지 마. "빈 방"이라고 하지 말고 "움직임이 감지되지 않은" 또는 "움직임이 없는"이라고 말해. 멘트만 출력해.
+날짜: ${d.day}일
+불 켜진 시간: ${d.litH}시간
+움직임 없이 켜진 시간: ${d.stillH}시간
+움직임 감지 횟수: ${d.count}번
+가장 바빴던 시각: ${hourKo(d.busy)}`;
+}
+// S2 테스트: 6일 × 2번 = 멘트 12개를 만들고 숫자가 맞는지 세기
+async function runS2(){
+  $('helpOv').hidden = true; $('s2Ov').hidden = false; $('s2X').focus();
+  const body = $('s2Body'), sum = $('s2Sum'); body.innerHTML = ''; sum.textContent = 'AI 사용을 허용하면 시작해요…';
+  let sample = null; try { sample = await window.claude?.use?.('sample'); } catch(e){}
+  if (!sample){ sum.textContent = 'AI를 쓸 수 없어요 (사용 허용이 필요해요)'; return; }
+  let ok = 0, n = 0;
+  for (const day of DAY_ORDER) for (let k = 1; k <= 2; k++){
+    const d = daySummary(day), row = document.createElement('div');
+    row.style.cssText = 'border-bottom:2px dashed #566C86;padding:6px 0;font-size:16px';
+    row.textContent = `${day}일 ${k}회차 · 만드는 중…`; body.appendChild(row);
+    try {
+      const { text } = await sample(mentPrompt(d) + (k === 2 ? '\n(앞의 것과 다른 표현으로)' : ''), { modelTier: 'quick' });
+      const t = text.trim(), good = numbersOk(t, d); n++; if (good) ok++;
+      row.innerHTML = ''; const b = document.createElement('b'); b.textContent = `${day}일 ${k}회차 ${good ? '✓ 숫자 맞음' : '✗ 숫자 다름'}  `;
+      b.style.color = good ? '#A7F070' : '#FF8A8A'; row.append(b, document.createTextNode(t));
+    } catch(e){ row.textContent = `${day}일 ${k}회차 · 만들기 실패`; }
+    sum.textContent = `숫자 정확 ${ok} / ${n}` + (n === 12 ? (ok >= 10 ? ' → S2 충족' : ' → S2 미충족') : ' (진행 중)');
+  }
 }
 async function makeMent(d){
   const box = $('ment'), note = $('mentNote'); const cached = loadRep(d.day);
@@ -701,7 +748,7 @@ function update(dt){
   } else hero.frame = 0;
   // 걸어서 학생 밀기
   students.forEach(st => { const d = Math.hypot(st.x - hero.x, st.y - hero.y); if (d > 0 && d < 11){ const push = (11 - d); moveBody(st, (st.x - hero.x) / d * push, (st.y - hero.y) / d * push); st.tgt = null; st.wait = 0.3; if (!st.touching){ st.touching = true; countPush(); } } else if (d >= 14) st.touching = false; });
-  if (keys.space && hero.item && hero.item.kind === 'stapler' && hero.item.ammo > 0 && fireCd <= 0){ useItem(); fireCd = 0.12; }
+  if (keys.space && hero.item && hero.item.kind === 'stapler' && hero.item.ammo > 0 && fireCd <= 0){ useItem(mouseHeld ? mouseAim : null); fireCd = 0.12; }
   // 곰 선생님
   if (!bear){ bearTimer -= dt; if (bearTimer <= 0 && lit(curIdx())){ const [tx, ty] = FLOOR.filter(([x, y]) => y <= 4)[Math.floor(Math.random() * FLOOR.filter(([x, y]) => y <= 4).length)];
       bear = { x: DOOR_X, y: DOOR_Y, tgt: [tx * T + 8, ty * T + 8], state: 'in', t: 0, frame: 0, anim: 0, line: '', said: 0, bang: 0, wob: 0 }; } }
@@ -897,7 +944,7 @@ function slideNow(){
     : hero.dir === 'side' ? (hero.flip ? 'left' : 'right') : hero.dir;
   startSlide(k);
 }
-function inOverlay(){ return !$('startOv').hidden || !$('endOv').hidden || !$('wkOv').hidden || !$('helpOv').hidden || !$('shopOv').hidden; }
+function inOverlay(){ return !$('startOv').hidden || !$('endOv').hidden || !$('wkOv').hidden || !$('helpOv').hidden || !$('shopOv').hidden || !$('s2Ov').hidden; }
 let shopPaused = false;
 function openShop(){
   if (!G.nick){ say('별명을 정하고 시작하면 상점을 쓸 수 있어.'); return; }
@@ -944,6 +991,30 @@ document.querySelectorAll('.dpad button').forEach(b => {
   b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
 });
 $('aBtn').addEventListener('pointerdown', e => { e.preventDefault(); keys.space = true; onSpace(); fireCd = 0.18; });
+// v1.1 마우스 클릭으로도 공격: 클릭한 쪽을 바라보고 때리거나 던짐, 누르고 있으면 스테이플러 연사
+cv.style.cursor = 'crosshair';
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (inOverlay() || !G.started || G.paused || G.modal) return;
+  e.preventDefault();
+  if (hero.item){                              // 무기를 들었을 때: 클릭한 방향으로 돌아서 쏜
+    aimAt(e); mouseHeld = true; keys.space = true; useItem(mouseAim); fireCd = 0.18;
+  } else { mouseHeld = true; onSpace(); }      // 맨손: 클릭하면 그 자리에서 한 대 (방향은 그대로)
+});
+let mouseAim = null;
+function aimAt(e){
+  const r = cv.getBoundingClientRect();
+  const wx = (e.clientX - r.left) / r.width * W + Math.round(cam.x), wy = (e.clientY - r.top) / r.height * H + Math.round(cam.y);
+  const dx = wx - hero.x, dy = wy - (hero.y - 6), d = Math.hypot(dx, dy);
+  if (d < 3) return;
+  mouseAim = [dx / d, dy / d];
+  if (Math.abs(dx) > Math.abs(dy)){ hero.dir = 'side'; hero.flip = dx < 0; } else hero.dir = dy < 0 ? 'up' : 'down';   // 그 방향으로 몸을 돌림
+}
+cv.addEventListener('pointermove', e => { if (mouseHeld && hero.item) aimAt(e); });   // 누른 채 끌면 연사 방향도 따라감
+let mouseHeld = false;
+addEventListener('pointerup', () => { if (mouseHeld){ mouseHeld = false; keys.space = false; mouseAim = null; } });
+addEventListener('pointercancel', () => { if (mouseHeld){ mouseHeld = false; keys.space = false; mouseAim = null; } });
 ['pointerup','pointerleave','pointercancel'].forEach(ev => $('aBtn').addEventListener(ev, () => { keys.space = false; }));
 $('eBtn').addEventListener('pointerdown', e => { e.preventDefault(); pickUp(); });
 $('qBtn').addEventListener('pointerdown', e => { e.preventDefault(); dropItem(); });
@@ -954,6 +1025,8 @@ $('shopBtn').onclick = openShop;
 $('shopX').onclick = closeShop;
 $('helpBtn').onclick = () => { if (G.started && !G.paused) togglePause(); $('helpOv').hidden = false; $('helpClose').focus(); };
 $('helpClose').onclick = () => { $('helpOv').hidden = true; };
+$('s2Btn').onclick = runS2;
+$('s2X').onclick = () => { $('s2Ov').hidden = true; };
 
 // ===== 시작 화면 =====
 let pick = 22;
